@@ -101,3 +101,15 @@ body.product-home{--navy:#111318;--navy-deep:#0d0f13;--panel:#1b1f26;--raised:#2
 .product-home .mixer-feature .image-open{max-width:620px;margin-inline:auto}
 .product-home .mixer-feature .image-open img{aspect-ratio:auto;width:100%;height:auto}
 @media(max-width:800px){.product-home .mixer-feature{display:block}.product-home .mixer-feature .image-open{max-width:480px}}
+
+/* Mac, iPad and iPhone side by side (2026-11-28) */
+.devices-section{padding-bottom:40px}
+.device-row{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(0,1fr) minmax(0,.62fr);gap:clamp(16px,3vw,40px);align-items:end}
+.device{margin:0;text-align:center}
+.device .image-open{background:#101215;border:2px solid #48484d;box-shadow:0 22px 70px #0006;padding:6px}
+.device .image-open img{aspect-ratio:auto;height:auto;object-fit:contain;border-radius:inherit}
+.device-mac .image-open{border-radius:14px}.device-mac .image-open img{border-radius:9px}
+.device-ipad .image-open{border-radius:22px}.device-ipad .image-open img{border-radius:16px}
+.device-iphone .image-open{border-radius:30px}.device-iphone .image-open img{border-radius:24px}
+.device figcaption{color:var(--faint);font-size:12px;letter-spacing:.6px;margin-top:16px;text-transform:uppercase}
+@media(max-width:700px){.device-row{grid-template-columns:1fr 1fr;gap:16px}.device-mac{grid-column:1/-1}.device-ipad{grid-column:1}.device-iphone{grid-column:2;max-width:62%;margin-inline:auto}}
