@@ -2,7 +2,8 @@
 // Add the confirmed BenKen YouTube channel and videos here when available.
 window.BenKenLearning={
   "youtubeChannel": "",
-  "videos": [{"title":"Episode 1 — Meet BenKen Stage Pro","description":"A first tour of the song library, lyrics, mixer and controls. 3 min 21 sec.","url":"https://www.youtube.com/watch?v=GjMbNi3lQTk","poster":"episode-01-poster.jpg"}],
+  // Episode 1 is being updated (Dec 2026). Old entry: {"title":"Episode 1 — Meet BenKen Stage Pro","url":"https://www.youtube.com/watch?v=GjMbNi3lQTk","poster":"episode-01-poster.jpg"}
+  "videos": [],
   "guides": [
     {
       "id": "import-song",
