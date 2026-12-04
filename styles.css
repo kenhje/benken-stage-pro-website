@@ -113,3 +113,7 @@ body.product-home{--navy:#111318;--navy-deep:#0d0f13;--panel:#1b1f26;--raised:#2
 .device-iphone .image-open{border-radius:30px}.device-iphone .image-open img{border-radius:24px}
 .device figcaption{color:var(--faint);font-size:12px;letter-spacing:.6px;margin-top:16px;text-transform:uppercase}
 @media(max-width:700px){.device-row{grid-template-columns:1fr 1fr;gap:16px}.device-mac{grid-column:1/-1}.device-ipad{grid-column:1}.device-iphone{grid-column:2;max-width:62%;margin-inline:auto}}
+
+.appstore-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.appstore-gallery figure{margin:0;min-width:0}.appstore-gallery .image-open{border-radius:16px;background:#1a1d21}.appstore-gallery .image-open img{aspect-ratio:1048/1400;height:auto;object-fit:cover}@media(max-width:780px){.appstore-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:0 20px 10px;scrollbar-width:none}.appstore-gallery::-webkit-scrollbar{display:none}.appstore-gallery figure{flex:0 0 74%;scroll-snap-align:center}}
+.features-list{margin-top:70px}.nav-cta{display:inline-flex;align-items:center}@media(max-width:780px){.features-list{margin-top:44px}}
+.site-header nav>a.nav-cta{color:var(--navy);padding:12px 17px}.site-header nav>a.nav-cta:hover{color:var(--navy);background:var(--copper-light)}.hero-note{font-size:13px;margin:16px 0 0;color:var(--faint)}
