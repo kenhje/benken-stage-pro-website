@@ -1,9 +1,82 @@
 'use strict';
-// Add the confirmed BenKen YouTube channel and videos here when available.
+// BenKen Stage Pro – Tutorials playlist on YouTube (published 7 December 2026). Posters are local, so nothing loads from YouTube until a video is opened.
 window.BenKenLearning={
   "youtubeChannel": "",
-  // Episode 1 is being updated (Dec 2026). Old entry: {"title":"Episode 1 — Meet BenKen Stage Pro","url":"https://www.youtube.com/watch?v=GjMbNi3lQTk","poster":"episode-01-poster.jpg"}
-  "videos": [],
+  "playlist": "https://www.youtube.com/playlist?list=PLFjFRXhEz1-k",
+  "videos": [
+    {
+      "title": "The full tour (5 min)",
+      "url": "https://www.youtube.com/watch?v=N5QptJF2L2A&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-11.jpg",
+      "description": "Everything in BenKen Stage Pro in five minutes – start here."
+    },
+    {
+      "title": "Episode 1 — Meet BenKen Stage Pro",
+      "url": "https://www.youtube.com/watch?v=IijOGOSSCk0&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-01.jpg",
+      "description": "Lyrics and chords, multitracks with click, setlists and stage controls."
+    },
+    {
+      "title": "Episode 2 — Your first song",
+      "url": "https://www.youtube.com/watch?v=vBN7qMQT3tw&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-02.jpg",
+      "description": "Create a song, add lyrics, chords, audio stems and tempo, or import from REAPER."
+    },
+    {
+      "title": "Episode 3 — Lyrics & chords",
+      "url": "https://www.youtube.com/watch?v=kxPHaYFxKvE&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-03.jpg",
+      "description": "Fonts, reading views, chord diagrams and the Capo & Key editor."
+    },
+    {
+      "title": "Episode 4 — Sections, scrolling & waveform",
+      "url": "https://www.youtube.com/watch?v=wfsLoDzVUS4&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-04.jpg",
+      "description": "The section bar, syncing lyrics to playback, auto scroll and the waveform."
+    },
+    {
+      "title": "Episode 5 — Section playlist",
+      "url": "https://www.youtube.com/watch?v=AJjTGAN-J2M&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-05.jpg",
+      "description": "Repeat, loop, skip or play any section next – live."
+    },
+    {
+      "title": "Episode 6 — The mixer",
+      "url": "https://www.youtube.com/watch?v=TSRHG49jCCM&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-06.jpg",
+      "description": "Faders, pan, mute and solo, mute groups, EQ and Song loudness."
+    },
+    {
+      "title": "Episode 7 — Click, tempo & practice",
+      "url": "https://www.youtube.com/watch?v=JaM2ouGDU7c&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-07.jpg",
+      "description": "Count-in, click to the in-ears, practice mode and the tuner."
+    },
+    {
+      "title": "Episode 8 — Outputs, MIDI & pedals",
+      "url": "https://www.youtube.com/watch?v=O2m22HkZfx4&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-08.jpg",
+      "description": "USB outputs per bus, MIDI Clock, foot pedals and MIDI in the lyrics."
+    },
+    {
+      "title": "Episode 9 — Setlists & the live show",
+      "url": "https://www.youtube.com/watch?v=_7IxMDtRjak&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-09.jpg",
+      "description": "Setlists, autoplay, live controls, fullscreen and the panic button."
+    },
+    {
+      "title": "Episode 10 — Band, sync & backup",
+      "url": "https://www.youtube.com/watch?v=_4ixn2p23SQ&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-10.jpg",
+      "description": "Autosync, sharing, Share lyrics, planning and full backups."
+    },
+    {
+      "title": "Episode 12 — Buttons & controls",
+      "url": "https://www.youtube.com/watch?v=T7jtuh4Acfk&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-12.jpg",
+      "description": "Choose your buttons, order and labels, and place the control bar."
+    }
+  ],
   "guides": [
     {
       "id": "import-song",
