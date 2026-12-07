@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16191d"><meta name="description" content="Free REAPER export script for BenKen Stage Pro: stems, regions and tempo in one .benken file."><meta property="og:title" content="REAPER export — BenKen Stage Pro"><meta property="og:description" content="Free REAPER export script for BenKen Stage Pro."><title>REAPER export — BenKen Stage Pro</title><link rel="icon" type="image/svg+xml" href="benken-play-sound.svg?v=20261129"><link rel="stylesheet" href="styles.css?v=20261204-1"><script src="app.js?v=20261121-1" defer></script>
+<style>
+.legal{max-width:780px;padding-bottom:90px}
+.legal h2{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.6px;margin:48px 0 14px}
+.legal p,.legal li{font-size:16px;line-height:1.75;color:var(--muted)}
+.legal ol,.legal ul{padding-left:22px;margin:0 0 16px}
+.legal li{margin-bottom:6px}
+.legal strong,.legal code{color:var(--text)}
+.legal code{font-size:14px;background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.legal a{color:var(--copper);text-decoration:underline;text-underline-offset:3px}
+.download-card{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:28px 0 8px}
+.download-card p{margin:6px 0 0;font-size:14px}
+.legal .download-card .button.primary{color:var(--navy);text-decoration:none}
+.file-list{font-size:14px}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="index.html" aria-label="BenKen Stage Pro home"><img src="benken-play-sound.svg?v=20261129" alt="" width="38" height="38"><span>BenKen <b>Stage Pro</b><sup>™</sup></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span></button><nav id="main-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="index.html#features">Features</a><a href="index.html#latest">What’s new</a><a href="tutorials.html">Tutorials</a><a href="help.html">Help</a><a class="nav-cta" href="https://apps.apple.com/app/id6841948428" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a><a href="editor.html">Song editor</a></nav></div></header>
+<main id="main">
+<section class="page-hero shell"><span class="status-label"><i></i> REAPER</span><h1>REAPER export.</h1><p>Send a song from REAPER to BenKen in one file: up to 16 stems, the song sections, the tempo map and the time signature.</p></section>
+<article class="shell legal">
+<div class="download-card"><div><strong>BenKen REAPER Export V7</strong><p>Two scripts, the BenKen REAPER template and a short guide. REAPER 7, no extensions needed.</p></div><a class="button primary" href="reaper/BenKen-REAPER-Export-V7.zip" download>Download (.zip) <span aria-hidden="true">↓</span></a></div>
+<p class="file-list">Or download the files one by one: <a href="reaper/BenKen_Export_V7.lua" download>BenKen_Export_V7.lua</a> · <a href="reaper/BenKen_Export_Selected_V7.lua" download>BenKen_Export_Selected_V7.lua</a> · <a href="reaper/BenKen-Template.RPP" download>BenKen-Template.RPP</a> · <a href="reaper/README.txt">README.txt</a></p>
+
+<h2>Install</h2>
+<ol><li>Unzip and keep both <code>.lua</code> files in the same folder, for example REAPER’s Scripts folder.</li>
+<li>In REAPER, choose <strong>Actions › Show action list › New action › Load ReaScript</strong> and pick <code>BenKen_Export_V7.lua</code>. Do the same for <code>BenKen_Export_Selected_V7.lua</code>.</li>
+<li>Give them a toolbar button or a shortcut if you like.</li></ol>
+
+<h2>Set up a song</h2>
+<ul><li>Use one REAPER project per song. Start from <code>BenKen-Template.RPP</code>: put it in REAPER’s <strong>ProjectTemplates</strong> folder and choose <strong>File › Project templates</strong>. It has six folders (Click, Cue, Bass, Drums, Tracks, Melody) and example song regions.</li>
+<li>Each top-level track or folder becomes one audio track in BenKen, <strong>up to 16</strong>. Name them as you like, for example Click, Cue, Drums, Bass, Guitars, Keys, Vocals and Tracks. A folder is exported as one stem with everything inside it.</li>
+<li>A track named <strong>Click</strong> is used as the click, and <strong>Cue</strong> as the cue track. Empty top-level tracks are skipped.</li>
+<li>Add a region for each part of the song: Intro, Verse 1, Chorus, Bridge, Solo, Outro … Regions must not overlap. The song ends where the last region ends.</li>
+<li>Tempo and time-signature changes are exported too. Save the project before the first export.</li></ul>
+
+<h2>Export</h2>
+<ol><li>Stop playback. The project playrate must be 1.0.</li>
+<li>Run <strong>BenKen_Export_V7</strong> and choose where to save the <code>.benken</code> file. A cloud folder such as iCloud Drive makes it easy to open on your iPad.</li>
+<li>Choose MP3 or WAV, mono or stereo, and <strong>Audio YES or NO</strong>. NO sends only the sections, tempo and time signature, and keeps the audio that is already in BenKen.</li>
+<li>Save the REAPER project afterwards, so it remembers its link to the song in BenKen.</li></ol>
+<p>To update one part only, for example a new guitar sound, select that track and run <strong>BenKen_Export_Selected_V7</strong>. The other tracks in BenKen are kept.</p>
+
+<h2>Import in BenKen</h2>
+<p>Open <strong>Settings › Songs &amp; setlists › Import songs &amp; projects › Import / update from REAPER</strong> and choose the <code>.benken</code> file. Add it as a new song, or update a song you already have. The regions become song sections with the right timing.</p>
+<p>Questions? Write to <a href="mailto:support@benkenstagepro.com">support@benkenstagepro.com</a>.</p>
+</article>
+</main>
+<footer class="site-footer"><div class="shell footer-grid"><div><a class="brand" href="index.html"><img src="benken-play-sound.svg?v=20261129" alt="" width="38" height="38"><span>BenKen <b>Stage Pro</b><sup>™</sup></span></a><p>Backing tracks, lyrics and a plan for your show.</p><p class="credit">Made for BenKen™<br>© Kenneth Hjelle 2026</p></div><div><h3>Explore</h3><a href="index.html#features">Features</a><a href="index.html#latest">What’s new</a><a href="tutorials.html#midi-cues">Sharing &amp; MIDI</a><a href="reaper.html">REAPER export</a></div><div><h3>Learn &amp; get help</h3><a href="tutorials.html">Tutorials</a><a href="help.html#questions">Common questions</a><a href="help.html#support">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html" aria-current="page">Terms of Use</a></div><div><h3>Platforms</h3><p>Mac<br>iPad<br>iPhone</p><a class="status-label" href="https://apps.apple.com/app/id6841948428" target="_blank" rel="noopener noreferrer"><i></i> On the App Store</a></div></div></footer><dialog id="launch-dialog" aria-labelledby="launch-title"><button class="dialog-close" aria-label="Close" data-close>×</button><img class="dialog-logo" src="benken-play-sound.svg?v=20261129" alt="" width="56" height="56"><h2 id="launch-title">On the way to the App Store.</h2><p>BenKen Stage Pro is in development and testing. Release date, pricing and public testing details have not yet been announced.</p><p>When a download or TestFlight invitation is available, you’ll find it here.</p><button class="button primary" data-close>Keep exploring</button></dialog></body></html>
