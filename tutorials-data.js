@@ -75,6 +75,12 @@ window.BenKenLearning={
       "url": "https://www.youtube.com/watch?v=T7jtuh4Acfk&list=PLFjFRXhEz1-k",
       "poster": "tutorial-12.jpg",
       "description": "Choose your buttons, order and labels, and place the control bar."
+    },
+    {
+      "title": "Episode 13 — Notes & MIDI",
+      "url": "https://www.youtube.com/watch?v=_jSBKDqTn2Y&list=PLFjFRXhEz1-k",
+      "poster": "tutorial-13.jpg",
+      "description": "Notes in the lyrics, MIDI commands, Record MIDI and MIDI Learn for your pedals."
     }
   ],
   "guides": [
