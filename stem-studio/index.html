@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#16191d">
+  <title>Stem Pro · BenKen Stage Pro</title>
+  <meta name="description" content="Split a song into vocals, drums, bass, guitar, piano and other instruments directly in your browser.">
+  <link rel="icon" type="image/svg+xml" href="../benken-play-sound.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./studio.css">
+  <script src="../app.js" defer></script>
+  <script src="./studio.js" type="module"></script>
+</head>
+<body class="stem-studio">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav-shell"><a class="brand" href="../index.html" aria-label="BenKen Stage Pro home"><img src="../benken-play-sound.svg?v=20261129" alt="" width="38" height="38"><span>BenKen <b>Stage Pro</b><sup>™</sup></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span></button><nav id="main-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../index.html#features">Features</a><a href="../index.html#latest">What’s new</a><a href="../tutorials.html">Tutorials</a><a href="../reaper.html">Downloads</a><a href="../help.html">Help</a><a class="nav-cta" href="https://apps.apple.com/app/id6841948428" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a><a href="../editor.html">Song editor</a><a href="../stem-studio/" aria-current="page">Stem Pro</a></nav></div></header>
+
+  <main class="studio-page" id="main">
+    <h1>Stem Pro</h1>
+    <p class="studio-intro">Split a song into vocals, drums, bass, guitar, piano and other instruments. Your audio stays in this browser.</p>
+
+    <section class="studio-card studio-import" aria-labelledby="select-heading">
+      <div class="studio-audio-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="studio-import-content">
+        <h2 id="select-heading">Choose a song</h2>
+        <p id="input-help">WAV, MP3 or M4A, up to 160 MB and five minutes. The first split downloads the 136 MB audio model.</p>
+        <form id="separate">
+          <div class="studio-actions">
+            <input id="audio" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.aiff,.ogg,.opus" aria-label="Choose audio file" aria-describedby="input-help" required>
+            <button type="submit" id="split" class="studio-primary" disabled>Split tracks</button>
+            <button type="button" id="cancel" class="studio-secondary" hidden>Cancel</button>
+          </div>
+        </form>
+        <progress id="progress" aria-label="Separation progress" max="1" hidden></progress>
+        <p id="status" role="status"></p>
+        <noscript>Turn on JavaScript to use Stem Pro.</noscript>
+      </div>
+    </section>
+
+    <section class="studio-card studio-results" id="results" aria-labelledby="result-heading" hidden>
+      <div class="studio-results-heading">
+        <h2 id="result-heading" tabindex="-1">Separated tracks</h2>
+        <div class="studio-actions">
+          <button type="button" id="download-benken" class="studio-primary">Download .benken</button>
+          <button type="button" id="download-all" class="studio-secondary">Download ZIP</button>
+        </div>
+      </div>
+      <fieldset class="studio-formats">
+        <legend>Download format</legend>
+        <label><input type="radio" name="format" value="mp3" checked> MP3</label>
+        <label><input type="radio" name="format" value="wav"> WAV</label>
+      </fieldset>
+      <p id="format-status" role="status"></p>
+      <p id="benken-status" role="status"></p>
+      <ul id="tracks"></ul>
+    </section>
+
+    <details class="studio-help">
+      <summary>How to use the tracks in BenKen Stage Pro</summary>
+      <ol>
+        <li>Choose an audio file and select <b>Split tracks</b>. Keep this page open until the six tracks appear.</li>
+        <li>Choose MP3 or WAV, then select <b>Download .benken</b> to save the song with all six tracks in one file.</li>
+        <li>In BenKen Stage Pro, open <b>Import songs &amp; projects</b>, choose <b>Import project</b>, and select the .benken file.</li>
+      </ol>
+    </details>
+  </main>
+  <footer class="studio-footer">
+    <a href="../index.html">BenKen Stage Pro</a>
+    <a href="./notices.html">Open-source credits</a>
+  </footer>
+</body>
+</html>
