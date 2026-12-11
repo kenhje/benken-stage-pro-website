@@ -151,8 +151,12 @@
   border-radius: .75rem;
 }
 
-.product-home :is(#features, #details, #workspace, #latest) {
+.product-home :is(#features, #latest) {
   border-top: 1px solid var(--line);
+}
+
+.product-home #workspace {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .product-home .feature-gallery {
@@ -175,7 +179,7 @@
 }
 
 .product-home .feature-directory {
-  margin-top: clamp(2rem, 5vw, 4rem);
+  margin-bottom: clamp(2rem, 5vw, 4rem);
   gap: 1.9rem clamp(1.5rem, 4vw, 3rem);
 }
 
@@ -188,36 +192,13 @@
 .product-home .feature-directory li { padding-left: 1rem; margin-bottom: .55rem; font-size: .9375rem; }
 .product-home .feature-directory li::before { content: '–'; }
 
-.product-home .feature-grid { gap: clamp(1.75rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem); }
-.product-home .feature-card .product-photo,
 .product-home .wide-screen {
   background: var(--stage);
   border: 1px solid var(--stage-edge);
   border-radius: .625rem;
 }
 
-.product-home .feature-card .card-copy { padding: 1.1rem 0 0; }
-.product-home .card-copy h3,
 .product-home .news-grid h3 { font-weight: 650; }
-.product-home .card-copy p { font-size: .975rem; }
-.product-home .feature-card.mixer-feature {
-  padding: clamp(1.125rem, 4vw, 3rem);
-  background: var(--navy-deep);
-  border-radius: .875rem;
-}
-
-.product-home .mixer-feature .card-copy h3 {
-  margin-bottom: .6rem;
-  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
-  letter-spacing: -.025em;
-  line-height: 1.2;
-}
-
-.product-home .mixer-feature .card-copy p {
-  max-width: 48ch;
-  font-size: 1rem;
-  line-height: 1.6;
-}
 
 .product-home .skin-choices button,
 .product-home .view-tabs button { min-height: 44px; }
@@ -245,7 +226,6 @@
     inset: 0 auto 0 0;
     width: 185%;
   }
-  .product-home .feature-card.mixer-feature .product-photo { max-width: 100%; }
 }
 
 @media (max-width: 40em) {
@@ -260,10 +240,6 @@
 
 
 
-.product-home .feature-card.mixer-feature .product-photo {
-  width: min(100%, 17rem);
-}
-
 .product-home .product-lineup {
   display: grid;
   gap: clamp(.75rem, 2vw, 1.5rem);
@@ -277,10 +253,6 @@
 .product-home .product-lineup .product-photo {
   background: var(--stage);
   border-radius: .625rem;
-}
-
-.product-home .feature-card:not(.mixer-feature) {
-  border-top: 1px solid var(--line);
 }
 
 .product-home .chart-feature {
