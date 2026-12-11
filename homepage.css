@@ -240,21 +240,6 @@
 
 
 
-.product-home .product-lineup {
-  display: grid;
-  gap: clamp(.75rem, 2vw, 1.5rem);
-  margin-top: clamp(1.5rem, 4vw, 3rem);
-}
-
-@media (min-width: 50.01em) {
-  .product-home .product-lineup { grid-template-columns: 3fr 4fr; align-items: center; }
-}
-
-.product-home .product-lineup .product-photo {
-  background: var(--stage);
-  border-radius: .625rem;
-}
-
 .product-home .chart-feature {
   grid-template-columns: minmax(0, 44rem);
 }
