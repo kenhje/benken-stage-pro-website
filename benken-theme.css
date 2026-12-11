@@ -1,0 +1,118 @@
+/* Shared colors and navigation for the overview and Stem Pro. */
+:root:has(.benken-theme) { color-scheme: light dark; }
+
+body.benken-theme {
+  --navy: #f7f6f2;
+  --navy-deep: #ece9e2;
+  --panel: #fffefa;
+  --raised: #eeeae3;
+  --line: #d4cec4;
+  --text: #22201e;
+  --muted: #53504b;
+  --faint: #635d55;
+  --copper: #894529;
+  --copper-light: #69351f;
+  --action-text: #fffefa;
+  --stage: #222324;
+  --stage-edge: #414143;
+  --measure: 76rem;
+  --gutter: clamp(1.125rem, 4.5vw, 4.5rem);
+}
+
+.benken-theme .nav-shell {
+  width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+}
+
+.benken-theme .site-header {
+  background: var(--navy);
+  border-color: var(--line);
+  backdrop-filter: none;
+}
+
+.benken-theme .nav-shell { min-height: 4rem; gap: 1.5rem; }
+
+.benken-theme .site-header nav {
+  gap: clamp(.25rem, .8vw, .8rem);
+  font-size: .875rem;
+}
+
+.benken-theme .site-header nav>a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem;
+  white-space: nowrap;
+}
+
+.benken-theme .site-header nav>a[aria-current] {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: .4em;
+}
+
+.benken-theme .site-header nav>a.nav-cta {
+  background: none;
+  color: var(--copper);
+  font: inherit;
+  font-weight: 650;
+  padding: .5rem;
+}
+
+.benken-theme .site-header nav>a.nav-cta:hover { color: var(--copper-light); }
+
+.benken-theme .skip {
+  background: var(--copper);
+  color: var(--action-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  body.benken-theme {
+    --navy: #18191a;
+    --navy-deep: #212223;
+    --panel: #242526;
+    --raised: #2e2f30;
+    --line: #484645;
+    --text: #f5f2ec;
+    --muted: #d0c9bf;
+    --faint: #b4aaa0;
+    --copper: #edb58e;
+    --copper-light: #f7cfb4;
+    --action-text: #201610;
+  }
+}
+
+@media (max-width: 72em) {
+  .benken-theme .nav-shell { position: relative; }
+  .benken-theme .menu-toggle {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    gap: 5px;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: transparent;
+  }
+  .benken-theme .menu-toggle span { width: 18px; height: 1px; background: var(--text); }
+  .benken-theme .site-header nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto auto;
+    width: min(100%, 22rem);
+    max-height: calc(100dvh - 4rem);
+    overflow: auto;
+    padding: .5rem .85rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0 0 .5rem .5rem;
+  }
+  .benken-theme .site-header nav.open { display: flex; }
+  .benken-theme .site-header nav>a { margin: 0; border-bottom: 1px solid var(--line); white-space: normal; }
+  .benken-theme .site-header nav>a:last-child { border: 0; }
+}

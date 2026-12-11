@@ -1,0 +1,303 @@
+/* BenKen's product overview. The editor and support pages use the shared theme. */
+:root:has(.product-home) {
+  scroll-padding-top: 4.75rem;
+}
+
+.product-home { overflow-wrap: anywhere; }
+
+.product-home .shell {
+  width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+}
+
+.product-home .hero {
+  --text: #f5f2ee;
+  --muted: #cbc6c0;
+  --faint: #b5afa9;
+  --copper: #e8b48a;
+  --copper-light: #f3cfaf;
+  --action-text: #201912;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: 0;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  margin-block: clamp(.75rem, 2vw, 1.5rem);
+  overflow: hidden;
+  border-radius: .875rem;
+  background: #080909;
+  color: var(--text);
+}
+
+.product-home .hero-copy {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  min-width: 0;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+.product-home .hero h1 {
+  max-width: 17ch;
+  margin-bottom: 1.35rem;
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1.07;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+.product-home .hero-copy>p {
+  max-width: 37rem;
+  margin-bottom: 1.6rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.product-home .hero-copy>p br { display: none; }
+
+.product-home .hero-copy>.hero-note {
+  margin: .9rem 0 0;
+  font-size: .875rem;
+}
+
+.product-home .button {
+  min-height: 48px;
+  padding: .7rem 1rem;
+  border-radius: .5rem;
+  font-size: .9375rem;
+  line-height: 1.35;
+  gap: .65rem;
+}
+
+.product-home .primary {
+  background: var(--copper);
+  color: var(--action-text);
+}
+
+.product-home .primary:hover { background: var(--copper-light); }
+.product-home .secondary { background: transparent; color: var(--text); border-color: var(--line); }
+.product-home .secondary:hover { background: var(--raised); border-color: var(--copper); }
+.product-home .button:active { opacity: .78; }
+
+.product-home .hero-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding-inline: .35rem;
+  color: var(--copper);
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.product-home .hero-explore:hover { color: var(--copper-light); }
+
+.product-home .hero-product {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+}
+
+.product-home .hero-product img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 73%;
+}
+
+.product-home .platform-strip { padding-block: 1.05rem; border-block: 1px solid var(--line); }
+.product-home .platform-strip>.shell { font-size: .875rem; gap: .45rem 1.25rem; }
+.product-home .platform-strip span { min-width: 0; }
+.product-home .platform-strip i { background: var(--faint); }
+
+.product-home .section { padding-block: clamp(3rem, 6.5vw, 6rem); }
+.product-home .section-heading { margin-bottom: clamp(1.5rem, 3.5vw, 2.75rem); }
+.product-home h2 {
+  margin-bottom: .65rem;
+  font-size: clamp(1.875rem, 3.65vw, 3.5rem);
+  letter-spacing: -.045em;
+  font-weight: 650;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.product-home .section-heading p { max-width: 64ch; margin-top: .85rem; }
+.product-home .section-heading .inline-link { font-size: inherit; display: inline; }
+
+.product-home .product-photo {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: .625rem;
+}
+
+.product-home .product-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-home .device-photo {
+  max-width: 64rem;
+  margin-inline: auto;
+  border-radius: .75rem;
+}
+
+.product-home :is(#features, #details, #workspace, #latest) {
+  border-top: 1px solid var(--line);
+}
+
+.product-home .feature-gallery {
+  --columns: 5;
+  --gallery-gap: clamp(.75rem, 2vw, 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gallery-gap);
+}
+
+.product-home .feature-gallery figure {
+  flex: 0 0 calc((100% - (var(--columns) - 1) * var(--gallery-gap)) / var(--columns));
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 65em) {
+  .product-home .feature-gallery { --columns: 3; }
+}
+
+.product-home .feature-directory {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  gap: 1.9rem clamp(1.5rem, 4vw, 3rem);
+}
+
+.product-home .feature-directory article {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.product-home .feature-directory h3 { color: var(--text); font-weight: 650; margin-bottom: .8rem; }
+.product-home .feature-directory li { padding-left: 1rem; margin-bottom: .55rem; font-size: .9375rem; }
+.product-home .feature-directory li::before { content: '–'; }
+
+.product-home .feature-grid { gap: clamp(1.75rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem); }
+.product-home .feature-card .product-photo,
+.product-home .wide-screen {
+  background: var(--stage);
+  border: 1px solid var(--stage-edge);
+  border-radius: .625rem;
+}
+
+.product-home .feature-card .card-copy { padding: 1.1rem 0 0; }
+.product-home .card-copy h3,
+.product-home .news-grid h3 { font-weight: 650; }
+.product-home .card-copy p { font-size: .975rem; }
+.product-home .feature-card.mixer-feature {
+  padding: clamp(1.125rem, 4vw, 3rem);
+  background: var(--navy-deep);
+  border-radius: .875rem;
+}
+
+.product-home .mixer-feature .card-copy h3 {
+  margin-bottom: .6rem;
+  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+.product-home .mixer-feature .card-copy p {
+  max-width: 48ch;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.product-home .skin-choices button,
+.product-home .view-tabs button { min-height: 44px; }
+.product-home .skin-choices button[aria-pressed=true] { border-color: var(--copper); }
+.product-home #workspace .view-tabs { gap: .35rem 1.25rem; }
+.product-home .view-tabs button { flex: 0 1 auto; font-size: .875rem; }
+.product-home .section-tint { background: var(--navy-deep); }
+.product-home .site-footer { background: var(--navy); }
+.product-home .inline-link { text-decoration: underline; text-underline-offset: .18em; }
+.product-home .dialog-close { min-width: 44px; min-height: 44px; }
+.product-home dialog::backdrop { backdrop-filter: none; }
+
+@media (max-width: 50em) {
+  .product-home .hero { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .product-home .hero-copy { grid-column: 1; }
+  .product-home .hero h1 { font-size: clamp(2.5rem, 7.5vw, 4rem); }
+  .product-home .hero-product {
+    position: relative;
+    inset: auto;
+    width: min(100%, 30rem);
+    aspect-ratio: 5 / 6;
+  }
+  .product-home .hero-product img {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 185%;
+  }
+  .product-home .feature-card.mixer-feature .product-photo { max-width: 100%; }
+}
+
+@media (max-width: 40em) {
+  .product-home .feature-gallery { --columns: 2; }
+  .product-home .platform-strip>.shell { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.product-home) { scroll-behavior: auto; }
+  .product-home .button { transition: none; }
+}
+
+
+
+.product-home .feature-card.mixer-feature .product-photo {
+  width: min(100%, 17rem);
+}
+
+.product-home .product-lineup {
+  display: grid;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+@media (min-width: 50.01em) {
+  .product-home .product-lineup { grid-template-columns: 3fr 4fr; align-items: center; }
+}
+
+.product-home .product-lineup .product-photo {
+  background: var(--stage);
+  border-radius: .625rem;
+}
+
+.product-home .feature-card:not(.mixer-feature) {
+  border-top: 1px solid var(--line);
+}
+
+.product-home .chart-feature {
+  grid-template-columns: minmax(0, 44rem);
+}
+
+.product-home .stem-pro-feature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: var(--navy-deep);
+  border-radius: .625rem;
+}
+
+.product-home .stem-pro-feature h2 { margin-bottom: .3rem; font-size: 1.5rem; letter-spacing: -.025em; }
+.product-home .stem-pro-feature p { max-width: 62ch; margin: 0; }

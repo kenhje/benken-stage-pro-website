@@ -8,18 +8,52 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav?.classL
 all('[data-launch]').forEach(button=>button.addEventListener('click',()=>$('#launch-dialog').showModal()));
 all('[data-privacy]').forEach(button=>button.addEventListener('click',()=>$('#privacy-dialog').showModal()));
 all('[data-close]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
-function showImage(button){const img=$('#enlarged-image');img.src=button.dataset.image;img.alt=button.querySelector('img')?.alt||button.dataset.title;$('#image-title').textContent=button.dataset.title;$('#image-dialog').showModal();}
+function showImage(button) {
+ const thumbnail = button.querySelector('img');
+ const image = $('#enlarged-image');
+ image.src = button.dataset.image || thumbnail?.currentSrc || thumbnail?.src;
+ image.alt = thumbnail?.alt || button.dataset.title;
+ $('#image-title').textContent = button.dataset.title;
+ $('#image-dialog').showModal();
+}
 document.addEventListener('click',event=>{const button=event.target.closest('[data-image]');if(button)showImage(button);});
-const views={
- mixer:{portrait:true,src:'mixer-v26284.png',title:'Mixer · Demo song',alt:'The BenKen mixer on iPad with five demo tracks, the song fader and the master, with active meters',caption:'An original demo song playing through the mixer. The meters show the actual audio signal.'},
- stage:{portrait:true,src:'reading-v226-dark.png',title:'Bottom controls',alt:'Complete BenKen performance view with compact bottom controls',caption:'Keep the regular playback controls along the bottom.'},
- side:{portrait:true,src:'controls-side-v226-dark.png',title:'Side controls',alt:'Complete BenKen performance view with controls down the right side',caption:'Move the controls to the side and keep lyrics and chords in view.'},
- clean:{portrait:true,src:'controls-hidden-v226-dark.png',title:'Hidden controls',alt:'Complete BenKen lyrics view with the control bar hidden',caption:'Hide the control bar for a clear reading view. Bring it back with the corner button.'},
- settings:{portrait:true,src:'settings-v226-dark.png',title:'Settings',alt:'BenKen Settings with categories for songs, audio, lyrics, appearance, controls and planning',caption:'Grouped settings for songs, audio, lyrics, appearance, controls and planning.'}
-};
-const tabs=all('[data-view]');
-function selectView(button,focus=false){const view=views[button.dataset.view];if(!view)return;tabs.forEach(tab=>{const selected=tab===button;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;});$('#screen-panel').classList.toggle('portrait-view',!!view.portrait);$('#product-screen').src=view.src;$('#product-screen').alt=view.alt;$('#product-enlarge').dataset.image=view.src;$('#product-enlarge').dataset.title=view.title;$('#screen-caption').textContent=view.caption;$('#screen-panel').setAttribute('aria-labelledby',button.id);if(focus)button.focus();}
-tabs.forEach((button,index)=>{button.addEventListener('click',()=>selectView(button));button.addEventListener('keydown',event=>{let target;if(event.key==='ArrowRight')target=tabs[(index+1)%tabs.length];if(event.key==='ArrowLeft')target=tabs[(index+tabs.length-1)%tabs.length];if(event.key==='Home')target=tabs[0];if(event.key==='End')target=tabs.at(-1);if(target){event.preventDefault();selectView(target,true);}});});
+const tabs = all('[data-view]');
+const screenPanel = $('#screen-panel');
+const productScreen = $('#product-screen');
+const screenCaption = $('#screen-caption');
+
+function selectView(button, focus = false) {
+ const {view, alt, caption, width, height} = button.dataset;
+ tabs.forEach(tab => {
+  const selected = tab === button;
+  tab.setAttribute('aria-selected', String(selected));
+  tab.tabIndex = selected ? 0 : -1;
+ });
+ screenPanel.classList.toggle('portrait-view', Number(height) > Number(width));
+ screenPanel.setAttribute('aria-labelledby', button.id);
+ productScreen.width = Number(width);
+ productScreen.height = Number(height);
+ productScreen.alt = alt;
+ productScreen.src = view;
+ screenCaption.textContent = caption;
+ if (focus) button.focus();
+}
+
+tabs.forEach((button, index) => {
+ button.addEventListener('click', () => selectView(button));
+ button.addEventListener('keydown', event => {
+  let target;
+  if (event.key === 'ArrowRight') target = tabs[(index + 1) % tabs.length];
+  if (event.key === 'ArrowLeft') target = tabs[(index + tabs.length - 1) % tabs.length];
+  if (event.key === 'Home') target = tabs[0];
+  if (event.key === 'End') target = tabs.at(-1);
+  if (target) {
+   event.preventDefault();
+   selectView(target, true);
+  }
+ });
+});
+
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const learning=window.BenKenLearning||{guides:[],videos:[],youtubeChannel:''};
 const index=$('#guide-index');
@@ -36,7 +70,3 @@ if(index){
  const videos=(learning.videos||[]).map(v=>({...v,url:youtubeURL(v.url)})).filter(v=>v.url),channel=youtubeURL(learning.youtubeChannel),playlist=youtubeURL(learning.playlist);const library=$('#video-library');
  if(videos.length||channel||playlist){library.hidden=false;$('.video-placeholder').hidden=true;library.closest('.video-section')?.classList.add('has-videos');library.innerHTML=((channel||playlist)?'<div class="video-library-head">'+(playlist?'<a class="button primary" href="'+esc(playlist)+'" target="_blank" rel="noopener noreferrer">Watch the playlist on YouTube ↗</a>':'')+(channel?'<a class="button secondary" href="'+esc(channel)+'" target="_blank" rel="noopener noreferrer">BenKen on YouTube ↗</a>':'')+'</div>':'')+videos.map(v=>'<a class="video-card" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">'+(v.poster?'<img class="video-poster" src="'+esc(v.poster)+'" alt="'+esc(v.title)+'" loading="lazy">':'')+'<span class="tag">Watch on YouTube ↗</span><strong>'+esc(v.title)+'</strong><p>'+esc(v.description||'')+'</p></a>').join('');}
 }
-
-
-const skinPreviews={dark:{name:'Dark',src:'reading-v226-dark.png'},blue:{name:'Blue & White',src:'bluewhite-v226-portrait.png'},navy:{name:'Navy & Copper',src:'skin-navy-v226.png'},violet:{name:'Violet & Dahlia',src:'skin-violet-v226.png'},paper:{name:'Warm Paper',src:'skin-paper-v226.png'}};
-all('[data-skin-preview]').forEach(button=>button.addEventListener('click',()=>{const skin=skinPreviews[button.dataset.skinPreview];all('[data-skin-preview]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const image=$('#skin-image'),open=$('#skin-image-open');image.src=skin.src;image.alt='Complete portrait BenKen screen in '+skin.name;open.dataset.image=skin.src;open.dataset.title='Personalization · '+skin.name;}));
